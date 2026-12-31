@@ -1,0 +1,7 @@
+StoreKey,Store,Region,Channel,ManagerEmail
+1,Leeds,North,Shop,north@example.com
+2,Newcastle,North,Shop,north@example.com
+3,Bristol,South,Shop,south@example.com
+4,Brighton,South,Shop,south@example.com
+5,Cardiff,West,Shop,west@example.com
+6,Website,Online,Online,online@example.com

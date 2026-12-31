@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup and practice data | Power BI course</title>
+<meta name="description" content="What you need, how to use the course, and the practice files.">
+<meta property="og:title" content="Setup and practice data | Power BI course">
+<meta property="og:description" content="What you need, how to use the course, and the practice files.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-side">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><a class="brand" href="index.html">Power BI, zero to advanced</a><a class="long" href="practice-data.html">Practice data</a><a class="long" href="reference.html">Reference</a><button id="menu" type="button" aria-expanded="false" aria-controls="side">Modules</button></header>
+<div class="page"><nav class="side" id="side" aria-label="Course"><ul><li><a href="practice-data.html" aria-current=page>Setup and practice data</a></li></ul><p>Beginner</p><ul><li><a href="module-01.html">1. Meet Power BI</a></li><li><a href="module-02.html">2. Get and clean data</a></li><li><a href="module-03.html">3. Build the data model</a></li><li><a href="module-04.html">4. Your first measures</a></li><li><a href="module-05.html">5. Design a report people can read</a></li></ul><p>Intermediate</p><ul><li><a href="module-06.html">6. Filter context and CALCULATE</a></li><li><a href="module-07.html">7. Compare periods</a></li><li><a href="module-08.html">8. Iterate, rank and look back at the visual</a></li><li><a href="module-09.html">9. Power Query beyond the basics</a></li><li><a href="module-10.html">10. Interactive reports</a></li></ul><p>The Power BI service</p><ul><li><a href="module-11.html">11. Publish, workspaces and licences</a></li><li><a href="module-12.html">12. Share it with people</a></li><li><a href="module-13.html">13. Refresh and gateways</a></li><li><a href="module-14.html">14. Security</a></li><li><a href="module-15.html">15. Run it well</a></li></ul><p>Advanced</p><ul><li><a href="module-16.html">16. Advanced DAX</a></li><li><a href="module-17.html">17. Make it fast</a></li><li><a href="module-18.html">18. Microsoft Fabric and big data</a></li><li><a href="module-19.html">19. Work like a developer</a></li><li><a href="module-20.html">20. Final project</a></li></ul><p>More</p><ul><li><a href="reference.html">Quick lists, words, sources</a></li></ul></nav><main class="doc" id="main"><h1>Setup and practice data</h1><h2 id="how-to-use-this-course">How to use this course</h2>
+<ol type="1">
+<li>Read a lesson, then do its steps in Power BI while the page is open beside you.</li>
+<li>Do the exercise at the end of each module before you open the answer. Answers fold out under each exercise.</li>
+<li>Compare your numbers with the check figures. Everyone who uses the practice data gets the same results, so a different number means something to look into.</li>
+<li>Save your file at the end of every module as <code>Pebble and Pine.pbix</code>, because the next module continues from it.</li>
+</ol>
+<p><strong>Menu names</strong> are in bold, with <code>&gt;</code> between clicks. Power BI changes every month, so a button may have moved since this course was checked on 30 December 2026 against Microsoft’s documentation. Features marked <em>preview</em> can change or disappear.</p>
+<p><strong>DAX</strong> is the formula language for calculations. <strong>M</strong> is the language behind Power Query, which cleans data. You need neither before you start.</p>
+<h2 id="what-you-need">What you need</h2>
+<div class="tw"><table class=stack><thead><tr><th scope="col">
+
+For</th><th scope="col">You need</th><th scope="col">Cost</th></tr></thead><tbody><tr><td data-l="
+
+For">Parts 1, 2 and most of 4</td><td data-l="You need">A Windows computer with Power BI Desktop, 4 GB of memory or more</td><td data-l="Cost">Free</td></tr><tr><td data-l="
+
+For">Part 3, publishing for yourself</td><td data-l="You need">A work or school account with a free licence</td><td data-l="Cost">Free</td></tr><tr><td data-l="
+
+For">Part 3, sharing with other people</td><td data-l="You need">Power BI Pro or Premium Per User, or a trial</td><td data-l="Cost">Paid after a trial</td></tr><tr><td data-l="
+
+For">Module 18 and parts of 15 and 19</td><td data-l="You need">A Microsoft Fabric capacity, or a Fabric trial</td><td data-l="Cost">Paid after a trial</td></tr></tbody></table></div>
+<p>Every exercise says which of these it needs. You can finish all the reading, and most of the exercises, with the free Desktop app alone.</p>
+<p><strong>You only have a personal email address.</strong> Gmail, Hotmail and similar addresses can’t sign up for the Power BI service. Microsoft describes two ways round this: start a Microsoft 365 trial, which creates a work-style account but asks for a payment card and must be cancelled before 30 days, or create a free Azure account and add a user to it. Read <a href="https://learn.microsoft.com/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi">Microsoft’s page on signing up</a> before you choose, because offers differ by country.</p>
+<p><strong>You use a Mac.</strong> Power BI Desktop runs only on Windows. You can build models and reports in a browser instead, on app.powerbi.com with a work or school account. Desktop screens in this course will look different there, and a few features are missing.</p>
+<h2 id="practice-data">Practice data</h2>
+<p>Pebble &amp; Pine is an invented homeware chain with five shops and a website. All names and figures are made up. Amounts have no currency, so you can format them as your own.</p>
+<p>You don’t need the data for Module 1. Come back here at the start of Module 2.</p>
+<h3 id="download-everything">Download everything</h3>
+<div class="acts"><a class="btn main" href="data/practice-data.zip" download>Download the practice data (zip)</a><a class="btn" href="data/products.csv" download>products.csv</a><a class="btn" href="data/stores.csv" download>stores.csv</a><a class="btn" href="data/returns_raw.csv" download>returns_raw.csv</a><a class="btn" href="data/visitors_wide.csv" download>visitors_wide.csv</a><a class="btn" href="data/sales-script.txt" download>sales-script.txt</a><a class="btn" href="data/targets-script.txt" download>targets-script.txt</a><a class="btn" href="data/sales.csv" download>sales.csv</a><a class="btn" href="data/targets.csv" download>targets.csv</a></div><br>
+<p>Unzip it into a folder such as <code>C:\PowerBI Course</code>. You can also make each file yourself from the blocks below, and the result is the same.</p>
+<h3 id="files-to-save">Files to save</h3>
+<p>Copy each block into Notepad and save it under the name shown, in a folder such as <code>C:\PowerBI Course</code>. In the save window, set <strong>Save as type</strong> to <strong>All files</strong> so that the name ends in <code>.csv</code>.</p>
+<p><strong>products.csv</strong></p>
+<div class="code"><span class="l">Text</span><pre tabindex="0"><code>ProductKey,Product,Category,Cost,Price
+1,Cast iron pan,Kitchen,18.00,42.00
+2,Chef knife,Kitchen,14.50,34.00
+3,Stoneware mug,Kitchen,2.80,9.00
+4,Linen bedding set,Bedroom,46.00,110.00
+5,Wool throw,Bedroom,21.00,52.00
+6,Feather pillow,Bedroom,9.50,24.00
+7,Desk lamp,Lighting,15.00,39.00
+8,Paper lantern,Lighting,3.20,12.00
+9,Floor lamp,Lighting,38.00,89.00
+10,Herb planter,Garden,5.50,16.00
+11,Folding chair,Garden,19.00,45.00
+12,Fire pit,Garden,62.00,149.00</code></pre></div>
+<p><strong>stores.csv</strong></p>
+<div class="code"><span class="l">Text</span><pre tabindex="0"><code>StoreKey,Store,Region,Channel,ManagerEmail
+1,Leeds,North,Shop,north@example.com
+2,Newcastle,North,Shop,north@example.com
+3,Bristol,South,Shop,south@example.com
+4,Brighton,South,Shop,south@example.com
+5,Cardiff,West,Shop,west@example.com
+6,Website,Online,Online,online@example.com</code></pre></div>
+<p><strong>returns_raw.csv</strong> is untidy on purpose. Copy it exactly as it is, spaces included.</p>
+<div class="code"><span class="l">Text</span><pre tabindex="0"><code>Return ID,Date,store ,Product,Qty,Reason
+R001,05/01/2025,leeds,Cast Iron Pan,1,Damaged
+R002,05/01/2025, Leeds,cast iron pan,1,damaged
+R003,11/01/2025,BRISTOL,Stoneware mug ,4,Changed mind
+R003,11/01/2025,BRISTOL,Stoneware mug ,4,Changed mind
+R004,19/01/2025,Website,Wool throw,1,Wrong size
+R005,02/02/2025,website,Linen bedding set,n/a,Wrong size
+R006,14/02/2025,Cardiff,Desk lamp,1,
+R007,27/02/2025,Newcastle ,Floor lamp,1,Damaged
+,,,,,
+R008,08/03/2025,Brighton,Feather pillow,2,Changed mind
+R009,15/03/2025,Leeds,Chef knife,1,Damaged
+R010,30/03/2025,Website,Wool throw,2,Wrong size</code></pre></div>
+<p><strong>visitors_wide.csv</strong></p>
+<div class="code"><span class="l">Text</span><pre tabindex="0"><code>Store,Jan 2025,Feb 2025,Mar 2025
+Leeds,4100,3900,4300
+Newcastle,3000,2800,3100
+Bristol,3600,3500,3700
+Brighton,2900,2600,2400
+Cardiff,2500,2700,3000</code></pre></div>
+<h3 id="the-sales-table">The Sales table</h3>
+<p>This script makes 8,000 sales lines for 2024 and 2025. If you would rather not paste a script, import <code>sales.csv</code> from the download instead. You paste it in Module 2, and by Module 9 you will be able to read it.</p>
+<div class="code"><span class="l">Power Query</span><pre tabindex="0"><code><span class="f">let</span>
+    RowCount = 8000,
+    Summer = {1, 2, 3, 3, 3, 4, 6, 7, 8, 8, 10, 10, 10, 11, 11, 11, 12, 12, 5, 9},
+    Winter = {1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 9, 10},
+    Stores2024 = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6},
+    Stores2025 = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6},
+    Prices = {42, 34, 9, 110, 52, 24, 39, 12, 89, 16, 45, 149},
+    LastDay = #date(2025, 12, 31),
+    Pick = (n <span class="f">as</span> number, a <span class="f">as</span> number, b <span class="f">as</span> number, size <span class="f">as</span> number) <span class="f">as</span> number =&gt;
+        <span class="f">Number.Mod</span>(<span class="f">Number.Mod</span>(n * n * a + n * b, 1000003), size),
+    MakeRow = (n <span class="f">as</span> number) <span class="f">as</span> record =&gt;
+        <span class="f">let</span>
+            In2024 = n &lt; 3700,
+            DayNumber =
+                <span class="f">if</span> In2024 <span class="f">then</span> <span class="f">Number.IntegerDivide</span>(n * 366, 3700)
+                <span class="f">else</span> 366 + <span class="f">Number.IntegerDivide</span>((n - 3700) * 365, 4300),
+            OrderDate = <span class="f">Date.AddDays</span>(#date(2024, 1, 1), DayNumber),
+            MonthNumber = <span class="f">Date.Month</span>(OrderDate),
+            ProductList = <span class="f">if</span> MonthNumber &gt;= 4 <span class="f">and</span> MonthNumber &lt;= 8 <span class="f">then</span> Summer <span class="f">else</span> Winter,
+            ProductKey = ProductList{Pick(n, 7919, 104729, 20)},
+            StoreList = <span class="f">if</span> In2024 <span class="f">then</span> Stores2024 <span class="f">else</span> Stores2025,
+            StoreKey = StoreList{Pick(n, 6101, 15485, 20)},
+            Extra = <span class="f">if</span> MonthNumber &gt;= 11 <span class="f">then</span> 1 <span class="f">else</span> 0,
+            Quantity = 1 + Pick(n, 3571, 7907, 3) + Extra,
+            OfferDraw = Pick(n, 2707, 611, 10),
+            Discount =
+                <span class="f">if</span> (MonthNumber = 1 <span class="f">or</span> MonthNumber = 7) <span class="f">and</span> OfferDraw &lt; 4 <span class="f">then</span> 0.2
+                <span class="f">else</span> <span class="f">if</span> OfferDraw = 9 <span class="f">then</span> 0.1
+                <span class="f">else</span> 0,
+            WaitDays = <span class="f">if</span> StoreKey = 6 <span class="f">then</span> 2 + Pick(n, 1301, 977, 5) <span class="f">else</span> 0,
+            DeliveryDate = <span class="f">List.Min</span>({<span class="f">Date.AddDays</span>(OrderDate, WaitDays), LastDay})
+        <span class="f">in</span>
+            [
+                SalesLine = n + 1,
+                OrderDate = OrderDate,
+                DeliveryDate = DeliveryDate,
+                ProductKey = ProductKey,
+                StoreKey = StoreKey,
+                CustomerKey = 1 + Pick(n, 4409, 2999, 1200),
+                Quantity = Quantity,
+                UnitPrice = Prices{ProductKey - 1},
+                Discount = Discount
+            ],
+    Rows = <span class="f">List.Transform</span>(<span class="f">List.Numbers</span>(0, RowCount), MakeRow),
+    Source = <span class="f">Table.FromRecords</span>(Rows),
+    Typed = <span class="f">Table.TransformColumnTypes</span>(
+        Source,
+        {
+            {<span class="s">"SalesLine"</span>, Int64.Type}, {<span class="s">"OrderDate"</span>, <span class="f">type</span> date}, {<span class="s">"DeliveryDate"</span>, <span class="f">type</span> date},
+            {<span class="s">"ProductKey"</span>, Int64.Type}, {<span class="s">"StoreKey"</span>, Int64.Type}, {<span class="s">"CustomerKey"</span>, Int64.Type},
+            {<span class="s">"Quantity"</span>, Int64.Type}, {<span class="s">"UnitPrice"</span>, <span class="f">type</span> number}, {<span class="s">"Discount"</span>, <span class="f">type</span> number}
+        }
+    )
+<span class="f">in</span>
+    Typed</code></pre></div>
+<h3 id="the-targets-table">The Targets table</h3>
+<p>This one, or <code>targets.csv</code> from the download, makes a sales target for each store and month. You need it from Module 7.</p>
+<div class="code"><span class="l">Power Query</span><pre tabindex="0"><code><span class="f">let</span>
+    BaseTargets = {5200, 4000, 5200, 5100, 2800, 3800},
+    MakeRow = (n <span class="f">as</span> number) <span class="f">as</span> record =&gt;
+        <span class="f">let</span>
+            StoreKey = <span class="f">Number.Mod</span>(n, 6) + 1,
+            MonthStart = <span class="f">Date.AddMonths</span>(#date(2024, 1, 1), <span class="f">Number.IntegerDivide</span>(n, 6)),
+            Growth = <span class="f">if</span> <span class="f">Date.Year</span>(MonthStart) = 2025 <span class="f">then</span> 110 <span class="f">else</span> 100,
+            Season = <span class="f">if</span> <span class="f">Date.Month</span>(MonthStart) &gt;= 11 <span class="f">then</span> 140 <span class="f">else</span> 100
+        <span class="f">in</span>
+            [
+                MonthStart = MonthStart,
+                StoreKey = StoreKey,
+                TargetAmount = BaseTargets{StoreKey - 1} * Growth * Season / 10000
+            ],
+    Rows = <span class="f">List.Transform</span>(<span class="f">List.Numbers</span>(0, 144), MakeRow),
+    Source = <span class="f">Table.FromRecords</span>(Rows),
+    Typed = <span class="f">Table.TransformColumnTypes</span>(
+        Source,
+        {{<span class="s">"MonthStart"</span>, <span class="f">type</span> date}, {<span class="s">"StoreKey"</span>, Int64.Type}, {<span class="s">"TargetAmount"</span>, <span class="f">type</span> number}}
+    )
+<span class="f">in</span>
+    Typed</code></pre></div>
+<div class="finish"><a class="btn main" href="module-01.html">Start module 1</a></div></main></div>
+<footer><p>A free course. All shops, people and figures in it are made up.</p><p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft. Checked against Microsoft’s documentation on 30 December 2026.</p></footer>
+<script src="assets/videos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

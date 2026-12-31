@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17. Make it fast | Power BI course</title>
+<meta name="description" content="Find the slow part, fix the cause and prove it.">
+<meta property="og:title" content="17. Make it fast | Power BI course">
+<meta property="og:description" content="Find the slow part, fix the cause and prove it.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-side">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><a class="brand" href="index.html">Power BI, zero to advanced</a><a class="long" href="practice-data.html">Practice data</a><a class="long" href="reference.html">Reference</a><button id="menu" type="button" aria-expanded="false" aria-controls="side">Modules</button></header>
+<div class="page"><nav class="side" id="side" aria-label="Course"><ul><li><a href="practice-data.html">Setup and practice data</a></li></ul><p>Beginner</p><ul><li><a href="module-01.html">1. Meet Power BI</a></li><li><a href="module-02.html">2. Get and clean data</a></li><li><a href="module-03.html">3. Build the data model</a></li><li><a href="module-04.html">4. Your first measures</a></li><li><a href="module-05.html">5. Design a report people can read</a></li></ul><p>Intermediate</p><ul><li><a href="module-06.html">6. Filter context and CALCULATE</a></li><li><a href="module-07.html">7. Compare periods</a></li><li><a href="module-08.html">8. Iterate, rank and look back at the visual</a></li><li><a href="module-09.html">9. Power Query beyond the basics</a></li><li><a href="module-10.html">10. Interactive reports</a></li></ul><p>The Power BI service</p><ul><li><a href="module-11.html">11. Publish, workspaces and licences</a></li><li><a href="module-12.html">12. Share it with people</a></li><li><a href="module-13.html">13. Refresh and gateways</a></li><li><a href="module-14.html">14. Security</a></li><li><a href="module-15.html">15. Run it well</a></li></ul><p>Advanced</p><ul><li><a href="module-16.html">16. Advanced DAX</a></li><li><a href="module-17.html" aria-current=page>17. Make it fast</a><ul class="sub"><li><a href="#lesson-17-1">17.1: Why Power BI is fast, and what slows it</a></li><li><a href="#lesson-17-2">17.2: Measure before you fix</a></li><li><a href="#lesson-17-3">17.3: Faster DAX</a></li><li><a href="#lesson-17-4">17.4: Big tables</a></li><li><a href="#lesson-17-5">17.5: Get a second opinion</a></li><li><a href="#exercise-17">Exercise 17</a></li></ul></li><li><a href="module-18.html">18. Microsoft Fabric and big data</a></li><li><a href="module-19.html">19. Work like a developer</a></li><li><a href="module-20.html">20. Final project</a></li></ul><p>More</p><ul><li><a href="reference.html">Quick lists, words, sources</a></li></ul></nav><main class="doc" id="main"><p>Advanced, module 17 of 20</p><h1>Make it fast</h1><p class="need"><strong>You need:</strong> Power BI Desktop and your main project file.</p>
+<h3 id="lesson-17-1">Lesson 17.1: Why Power BI is fast, and what slows it</h3>
+<p>In Import mode, Power BI stores each column on its own and squeezes it by noting each different value once. A column with 6 different stores takes almost no space. A column with a different value on every row, such as an order number or an exact time, hardly shrinks at all.</p>
+<p>So the number of <strong>different values</strong> matters more than the number of rows. Three habits follow:</p>
+<ul>
+<li>Leave out columns that no report uses.</li>
+<li>Split a date with a time into a date column and a time column, or drop the time.</li>
+<li>Round numbers to the precision that people read.</li>
+</ul>
+<p>To see your own model, run this in <strong>DAX query view</strong> and sort by <code>Cardinality</code>, which is the count of different values:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code><span class="f">EVALUATE</span>
+<span class="f">COLUMNSTATISTICS</span> ()</code></pre></div>
+<h3 id="lesson-17-2">Lesson 17.2: Measure before you fix</h3>
+<ol type="1">
+<li>Choose <strong>Optimize &gt; Performance Analyzer &gt; Start recording</strong>, then <strong>Refresh visuals</strong>.</li>
+<li>Each visual shows how many milliseconds it took, split into the DAX query, the drawing, and <em>other</em>, which is mostly waiting for its turn.</li>
+<li>Sort out the slowest one first, and look at which part is slow.</li>
+</ol>
+<div class="tw"><table class=stack><thead><tr><th scope="col">
+
+What is slow</th><th scope="col">Usual cause</th><th scope="col">What to try</th></tr></thead><tbody><tr><td data-l="
+
+What is slow">DAX query</td><td data-l="Usual cause">A heavy measure, or a relationship in both directions</td><td data-l="What to try">Rewrite it, as in the next lesson</td></tr><tr><td data-l="
+
+What is slow">Visual display</td><td data-l="Usual cause">Thousands of points or table rows</td><td data-l="What to try">Show the top 20 and offer a drillthrough</td></tr><tr><td data-l="
+
+What is slow">Other</td><td data-l="Usual cause">Too many visuals on the page</td><td data-l="What to try">Aim for eight or fewer, and combine cards</td></tr></tbody></table></div>
+<p>Run it twice. The first run is often slower, because nothing is in memory yet.</p>
+<h3 id="lesson-17-3">Lesson 17.3: Faster DAX</h3>
+<p><strong>Filter a column, not a table.</strong> Both of these give 145,765:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Online Sales Slow =
+<span class="f">CALCULATE</span> (
+    [Total Sales],
+    <span class="f">FILTER</span> ( Sales, <span class="f">RELATED</span> ( Stores[Channel] ) = <span class="s">"Online"</span> )
+)
+
+Online Sales Fast =
+<span class="f">CALCULATE</span> (
+    [Total Sales],
+    Stores[Channel] = <span class="s">"Online"</span>
+)</code></pre></div>
+<p>The first one goes through every sales line. The second goes through a list of two channels.</p>
+<p><strong>Work out a value once.</strong> If a formula calls the same measure three times, put it in a variable.</p>
+<p><strong>Do row work early.</strong> If <code>Quantity * UnitPrice * (1 - Discount)</code> is used everywhere, add it as a column in Power Query, or better in the source database, and use a plain <code>SUM</code>. You pay with some space and gain time.</p>
+<p><strong>Turn off what readers don’t need.</strong> Under <strong>Format &gt; Edit interactions</strong> you can stop a click on one chart from recalculating ten others.</p>
+<h3 id="lesson-17-4">Lesson 17.4: Big tables</h3>
+<p>When a fact table reaches hundreds of millions of rows, try these in order:</p>
+<ol type="1">
+<li>Remove columns and old rows.</li>
+<li>Set up incremental refresh, from Module 13.</li>
+<li>Add an <strong>aggregation</strong>: a small table with sales by day, product and store in memory, while the detail stays in the database. Power BI answers from the small one when it can.</li>
+<li>Move to a capacity, which allows larger models.</li>
+</ol>
+<h3 id="lesson-17-5">Lesson 17.5: Get a second opinion</h3>
+<p>In the service, with a Fabric capacity, you can run the <strong>Best Practice Analyzer</strong> on a model. It checks more than 60 rules, such as unused columns and risky relationships. Without a capacity, the free external tool Tabular Editor offers a similar check on your Desktop file.</p>
+<p>Treat its list as advice. Some rules won’t suit your case, and you should be able to say why.</p>
+<section class="ex"><h3 id="exercise-17">Exercise 17</h3>
+<p class="need"><strong>You need:</strong> Power BI Desktop.</p>
+<ol type="1">
+<li>Which column in <code>Sales</code> has the most different values? Does any report need it?</li>
+<li>Record your main page. Which visual is slowest, and in which part?</li>
+<li>Compare the two Online Sales measures in Performance Analyzer. Why might you see hardly any difference?</li>
+</ol>
+<details><summary>Answer to exercise 17</summary><div><p><code>SalesLine</code> has 8,000 different values, one for each row. No measure uses it, because <code>COUNTROWS</code> counts lines without it. Remove it in Power Query with <strong>Remove Columns</strong>.</p>
+<p>Your result depends on your computer. The matrix and any page with many cards are common answers.</p>
+<p>8,000 rows are so few that both finish in a few milliseconds. The habit pays off at 80 million. When you test speed, test with real amounts of data.</p>
+</div></details></section>
+<p class="end"><strong>You can now</strong> find the slow part, fix the cause, and prove that it helped.</p>
+<div class="finish"><button id="done" type="button" data-n="17" aria-pressed="false">Mark module as done</button><a class="btn" href="module-16.html">Back to module 16</a><a class="btn main" href="module-18.html">Next: Microsoft Fabric and big data</a></div></main></div>
+<footer><p>A free course. All shops, people and figures in it are made up.</p><p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft. Checked against Microsoft’s documentation on 30 December 2026.</p></footer>
+<script src="assets/videos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

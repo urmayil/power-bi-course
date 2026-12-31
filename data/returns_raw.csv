@@ -1,0 +1,13 @@
+Return ID,Date,store ,Product,Qty,Reason
+R001,05/01/2025,leeds,Cast Iron Pan,1,Damaged
+R002,05/01/2025, Leeds,cast iron pan,1,damaged
+R003,11/01/2025,BRISTOL,Stoneware mug ,4,Changed mind
+R003,11/01/2025,BRISTOL,Stoneware mug ,4,Changed mind
+R004,19/01/2025,Website,Wool throw,1,Wrong size
+R005,02/02/2025,website,Linen bedding set,n/a,Wrong size
+R006,14/02/2025,Cardiff,Desk lamp,1,
+R007,27/02/2025,Newcastle ,Floor lamp,1,Damaged
+,,,,,
+R008,08/03/2025,Brighton,Feather pillow,2,Changed mind
+R009,15/03/2025,Leeds,Chef knife,1,Damaged
+R010,30/03/2025,Website,Wool throw,2,Wrong size

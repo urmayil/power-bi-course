@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15. Run it well | Power BI course</title>
+<meta name="description" content="Test and live versions, usage, admin settings and Copilot.">
+<meta property="og:title" content="15. Run it well | Power BI course">
+<meta property="og:description" content="Test and live versions, usage, admin settings and Copilot.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-side">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><a class="brand" href="index.html">Power BI, zero to advanced</a><a class="long" href="practice-data.html">Practice data</a><a class="long" href="reference.html">Reference</a><button id="menu" type="button" aria-expanded="false" aria-controls="side">Modules</button></header>
+<div class="page"><nav class="side" id="side" aria-label="Course"><ul><li><a href="practice-data.html">Setup and practice data</a></li></ul><p>Beginner</p><ul><li><a href="module-01.html">1. Meet Power BI</a></li><li><a href="module-02.html">2. Get and clean data</a></li><li><a href="module-03.html">3. Build the data model</a></li><li><a href="module-04.html">4. Your first measures</a></li><li><a href="module-05.html">5. Design a report people can read</a></li></ul><p>Intermediate</p><ul><li><a href="module-06.html">6. Filter context and CALCULATE</a></li><li><a href="module-07.html">7. Compare periods</a></li><li><a href="module-08.html">8. Iterate, rank and look back at the visual</a></li><li><a href="module-09.html">9. Power Query beyond the basics</a></li><li><a href="module-10.html">10. Interactive reports</a></li></ul><p>The Power BI service</p><ul><li><a href="module-11.html">11. Publish, workspaces and licences</a></li><li><a href="module-12.html">12. Share it with people</a></li><li><a href="module-13.html">13. Refresh and gateways</a></li><li><a href="module-14.html">14. Security</a></li><li><a href="module-15.html" aria-current=page>15. Run it well</a><ul class="sub"><li><a href="#lesson-15-1">15.1: From test to live</a></li><li><a href="#lesson-15-2">15.2: See what depends on what</a></li><li><a href="#lesson-15-3">15.3: See who uses it</a></li><li><a href="#lesson-15-4">15.4: What administrators control</a></li><li><a href="#lesson-15-5">15.5: Copilot in reports</a></li><li><a href="#lesson-15-6">15.6: A page of rules</a></li><li><a href="#exercise-15">Exercise 15</a></li><li><a href="#check-yourself-part-3">Check yourself: Part 3</a></li></ul></li></ul><p>Advanced</p><ul><li><a href="module-16.html">16. Advanced DAX</a></li><li><a href="module-17.html">17. Make it fast</a></li><li><a href="module-18.html">18. Microsoft Fabric and big data</a></li><li><a href="module-19.html">19. Work like a developer</a></li><li><a href="module-20.html">20. Final project</a></li></ul><p>More</p><ul><li><a href="reference.html">Quick lists, words, sources</a></li></ul></nav><main class="doc" id="main"><p>The Power BI service, module 15 of 20</p><h1>Run it well</h1><p class="need"><strong>You need:</strong> nothing to read this module. The admin settings need an administrator role, and deployment pipelines need PPU or a capacity.</p>
+<h3 id="lesson-15-1">Lesson 15.1: From test to live</h3>
+<p>The day will come when a small fix breaks the page that the board is looking at. Keep the version you work on apart from the version people read.</p>
+<p><strong>With Pro only:</strong> use two workspaces, <code>Sales TEST</code> and <code>Sales</code>. Publish to the first, let somebody else check it, then publish the same file to the second. The app belongs to the second.</p>
+<p><strong>With PPU or a capacity:</strong> use a <strong>deployment pipeline</strong>. It joins two to ten workspaces as stages, normally Development, Test and Production. It shows what differs between them and copies the changes across with a button. Rules can swap the data source at each stage, so that Test reads the test database.</p>
+<h3 id="lesson-15-2">Lesson 15.2: See what depends on what</h3>
+<p>In a workspace, switch to <strong>Lineage view</strong>. It draws the road from source to model to report. Before you rename a column, open the model’s menu and look at <strong>impact analysis</strong>. It lists every report that uses the model, also in other workspaces, and it can notify their owners.</p>
+<h3 id="lesson-15-3">Lesson 15.3: See who uses it</h3>
+<p>Open the menu of a report and choose <strong>View usage metrics report</strong>. It covers the last 30 days: how many people opened it, which pages they saw, and how long it took to load. Look at it once a month and ask two questions. Which reports can go? Which slow page do many people use?</p>
+<p>Every report you delete is one that nobody can misread.</p>
+<h3 id="lesson-15-4">Lesson 15.4: What administrators control</h3>
+<p>The settings that apply to the whole organisation are the <strong>tenant settings</strong>. They need the Fabric administrator or Power Platform administrator role. In 2026 Microsoft began moving them from the <strong>Admin portal</strong>, under the gear, to the <strong>OneLake catalog</strong>, under <strong>Govern</strong>. Which one you see depends on your region.</p>
+<p>These are the ones to decide early:</p>
+<div class="tw"><table><thead><tr><th scope="col">
+
+Setting</th><th scope="col">A sensible start</th></tr></thead><tbody><tr><td data-l="
+
+Setting">Publish to web</td><td data-l="A sensible start">Off, or for two named people</td></tr><tr><td data-l="
+
+Setting">Create workspaces</td><td data-l="A sensible start">A trained group, not everybody</td></tr><tr><td data-l="
+
+Setting">Export data</td><td data-l="A sensible start">On, with labels for sensitive content</td></tr><tr><td data-l="
+
+Setting">Share with people outside</td><td data-l="A sensible start">Only named groups</td></tr><tr><td data-l="
+
+Setting">Certification</td><td data-l="A sensible start">Two or three people who really check</td></tr><tr><td data-l="
+
+Setting">Copilot</td><td data-l="A sensible start">Decide on purpose, with your data protection people</td></tr></tbody></table></div>
+<p>Administrators can also read the <strong>activity log</strong>, which records who viewed, shared, exported or deleted what. It goes back only 28 days, so save it somewhere if you may need it later. The <strong>Monitor hub</strong> shows recent refreshes and other runs in one list. If you have a capacity, install the <strong>Fabric Capacity Metrics</strong> app to see what uses it up.</p>
+<h3 id="lesson-15-5">Lesson 15.5: Copilot in reports</h3>
+<p>Copilot can build a page from a request, sum up a report in words and suggest DAX. It needs a paid Fabric or Premium capacity and an administrator who has turned it on. A Pro licence alone isn’t enough, and a Fabric trial doesn’t include it. The separate Copilot page in Power BI closes at the end of January 2027, while the one inside reports stays.</p>
+<p>It does better with a tidy model: clear names, descriptions on measures, and no two measures with nearly the same name. Check its numbers as you would check a new colleague’s.</p>
+<h3 id="lesson-15-6">Lesson 15.6: A page of rules</h3>
+<p>Governance sounds heavy, and one page is enough to begin with. Write down:</p>
+<ol type="1">
+<li>Who owns each workspace, and who stands in for them.</li>
+<li>How workspaces, models and measures are named.</li>
+<li>Which model is the one true source for sales, for stock and for customers.</li>
+<li>What has to be checked before something is certified.</li>
+<li>When a report gets retired.</li>
+</ol>
+<section class="ex"><h3 id="exercise-15">Exercise 15</h3>
+<p class="need"><strong>You need:</strong> pen and paper.</p>
+<p>A company has three reports called <em>Sales</em>, each with a different total. Forty people are workspace Admins. One report was last opened in March. Write a plan with five steps, in order.</p>
+<details><summary>Answer to exercise 15</summary><div><p>One good order, safest first:</p>
+<ol type="1">
+<li>Cut the Admins to two or three people, and give the others the role they need. This stops new damage.</li>
+<li>Find out why the totals differ. It is usually a filter, returns or tax. Agree on one definition with the person who owns the number.</li>
+<li>Build that definition once, in one shared model, and get it certified.</li>
+<li>Point the useful reports at the shared model, and tell the readers what changed and when.</li>
+<li>Check the usage of the report from March, ask its owner, then archive it.</li>
+</ol>
+<p>If you began with deleting, you might remove the only correct one.</p>
+</div></details></section>
+<section class="ex"><h3 id="check-yourself-part-3">Check yourself: Part 3</h3>
+<ol type="1">
+<li>What replaces the word dataset today?</li>
+<li>Who can read a report shared from a Pro workspace?</li>
+<li>How often can a model refresh on Pro?</li>
+<li>Why can a Contributor see every region, whatever your roles say?</li>
+</ol>
+<details><summary>Answers</summary><div><p>Semantic model.</p>
+<p>People with a Pro or PPU licence who were given access.</p>
+<p>Up to 8 scheduled times a day.</p>
+<p>Row-level security applies to Viewers and to people who come in through an app or a link. Contributors can edit the model, so it doesn’t hold them back.</p>
+</div></details></section>
+<p class="end"><strong>You can now</strong> look after reports that other people depend on.</p>
+<div class="finish"><button id="done" type="button" data-n="15" aria-pressed="false">Mark module as done</button><a class="btn" href="module-14.html">Back to module 14</a><a class="btn main" href="module-16.html">Next: Advanced DAX</a></div></main></div>
+<footer><p>A free course. All shops, people and figures in it are made up.</p><p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft. Checked against Microsoft’s documentation on 30 December 2026.</p></footer>
+<script src="assets/videos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+let
+    RowCount = 8000,
+    Summer = {1, 2, 3, 3, 3, 4, 6, 7, 8, 8, 10, 10, 10, 11, 11, 11, 12, 12, 5, 9},
+    Winter = {1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 9, 10},
+    Stores2024 = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6},
+    Stores2025 = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6},
+    Prices = {42, 34, 9, 110, 52, 24, 39, 12, 89, 16, 45, 149},
+    LastDay = #date(2025, 12, 31),
+    Pick = (n as number, a as number, b as number, size as number) as number =>
+        Number.Mod(Number.Mod(n * n * a + n * b, 1000003), size),
+    MakeRow = (n as number) as record =>
+        let
+            In2024 = n < 3700,
+            DayNumber =
+                if In2024 then Number.IntegerDivide(n * 366, 3700)
+                else 366 + Number.IntegerDivide((n - 3700) * 365, 4300),
+            OrderDate = Date.AddDays(#date(2024, 1, 1), DayNumber),
+            MonthNumber = Date.Month(OrderDate),
+            ProductList = if MonthNumber >= 4 and MonthNumber <= 8 then Summer else Winter,
+            ProductKey = ProductList{Pick(n, 7919, 104729, 20)},
+            StoreList = if In2024 then Stores2024 else Stores2025,
+            StoreKey = StoreList{Pick(n, 6101, 15485, 20)},
+            Extra = if MonthNumber >= 11 then 1 else 0,
+            Quantity = 1 + Pick(n, 3571, 7907, 3) + Extra,
+            OfferDraw = Pick(n, 2707, 611, 10),
+            Discount =
+                if (MonthNumber = 1 or MonthNumber = 7) and OfferDraw < 4 then 0.2
+                else if OfferDraw = 9 then 0.1
+                else 0,
+            WaitDays = if StoreKey = 6 then 2 + Pick(n, 1301, 977, 5) else 0,
+            DeliveryDate = List.Min({Date.AddDays(OrderDate, WaitDays), LastDay})
+        in
+            [
+                SalesLine = n + 1,
+                OrderDate = OrderDate,
+                DeliveryDate = DeliveryDate,
+                ProductKey = ProductKey,
+                StoreKey = StoreKey,
+                CustomerKey = 1 + Pick(n, 4409, 2999, 1200),
+                Quantity = Quantity,
+                UnitPrice = Prices{ProductKey - 1},
+                Discount = Discount
+            ],
+    Rows = List.Transform(List.Numbers(0, RowCount), MakeRow),
+    Source = Table.FromRecords(Rows),
+    Typed = Table.TransformColumnTypes(
+        Source,
+        {
+            {"SalesLine", Int64.Type}, {"OrderDate", type date}, {"DeliveryDate", type date},
+            {"ProductKey", Int64.Type}, {"StoreKey", Int64.Type}, {"CustomerKey", Int64.Type},
+            {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Discount", type number}
+        }
+    )
+in
+    Typed

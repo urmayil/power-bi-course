@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. Meet Power BI | Power BI course</title>
+<meta name="description" content="Install it, learn the names, and build a report in one sitting.">
+<meta property="og:title" content="1. Meet Power BI | Power BI course">
+<meta property="og:description" content="Install it, learn the names, and build a report in one sitting.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-side">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><a class="brand" href="index.html">Power BI, zero to advanced</a><a class="long" href="practice-data.html">Practice data</a><a class="long" href="reference.html">Reference</a><button id="menu" type="button" aria-expanded="false" aria-controls="side">Modules</button></header>
+<div class="page"><nav class="side" id="side" aria-label="Course"><ul><li><a href="practice-data.html">Setup and practice data</a></li></ul><p>Beginner</p><ul><li><a href="module-01.html" aria-current=page>1. Meet Power BI</a><ul class="sub"><li><a href="#lesson-1-1">1.1: What Power BI does</a></li><li><a href="#lesson-1-2">1.2: Install and look around</a></li><li><a href="#lesson-1-3">1.3: Your first report</a></li><li><a href="#exercise-1">Exercise 1</a></li></ul></li><li><a href="module-02.html">2. Get and clean data</a></li><li><a href="module-03.html">3. Build the data model</a></li><li><a href="module-04.html">4. Your first measures</a></li><li><a href="module-05.html">5. Design a report people can read</a></li></ul><p>Intermediate</p><ul><li><a href="module-06.html">6. Filter context and CALCULATE</a></li><li><a href="module-07.html">7. Compare periods</a></li><li><a href="module-08.html">8. Iterate, rank and look back at the visual</a></li><li><a href="module-09.html">9. Power Query beyond the basics</a></li><li><a href="module-10.html">10. Interactive reports</a></li></ul><p>The Power BI service</p><ul><li><a href="module-11.html">11. Publish, workspaces and licences</a></li><li><a href="module-12.html">12. Share it with people</a></li><li><a href="module-13.html">13. Refresh and gateways</a></li><li><a href="module-14.html">14. Security</a></li><li><a href="module-15.html">15. Run it well</a></li></ul><p>Advanced</p><ul><li><a href="module-16.html">16. Advanced DAX</a></li><li><a href="module-17.html">17. Make it fast</a></li><li><a href="module-18.html">18. Microsoft Fabric and big data</a></li><li><a href="module-19.html">19. Work like a developer</a></li><li><a href="module-20.html">20. Final project</a></li></ul><p>More</p><ul><li><a href="reference.html">Quick lists, words, sources</a></li></ul></nav><main class="doc" id="main"><p>Beginner, module 1 of 20</p><h1>Meet Power BI</h1><p class="need"><strong>You need:</strong> nothing for lesson 1.1, then Power BI Desktop.</p>
+<h3 id="lesson-1-1">Lesson 1.1: What Power BI does</h3>
+<p>Power BI turns rows of data into answers that people can see and click. A shop has thousands of sales lines in a file. Its manager wants to know which products sell, where, and whether this month beats the last one. Power BI sits between the two.</p>
+<p>The work always runs through the same six steps, and this course follows them:</p>
+<ol type="1">
+<li><strong>Get:</strong> connect to the data, such as a file, a database or a web page.</li>
+<li><strong>Clean:</strong> fix names, remove rubbish, set the right types.</li>
+<li><strong>Model:</strong> tell Power BI how the tables belong together.</li>
+<li><strong>Measure:</strong> write the calculations, such as total sales or growth.</li>
+<li><strong>Show:</strong> lay out charts and tables that answer a question.</li>
+<li><strong>Share:</strong> publish the report, keep it fresh, and control who sees it.</li>
+</ol>
+<figure><ol class="flow" aria-label="The six steps"><li style="--h:40%">Get</li><li style="--h:52%">Clean</li><li style="--h:64%">Model</li><li style="--h:76%">Measure</li><li style="--h:88%">Show</li><li style="--h:100%">Share</li></ol></figure><p>Beginners want to jump to step 5. Most wrong numbers come from steps 2 and 3, so that is where the care goes.</p>
+<p>Three products share the work:</p>
+<div class="tw"><table class=stack><thead><tr><th scope="col">
+
+Product</th><th scope="col">What it is for</th><th scope="col">Where it runs</th></tr></thead><tbody><tr><td data-l="
+
+Product">Power BI Desktop</td><td data-l="What it is for">Steps 1 to 5, building</td><td data-l="Where it runs">A Windows computer</td></tr><tr><td data-l="
+
+Product">Power BI service</td><td data-l="What it is for">Step 6, sharing, plus lighter building</td><td data-l="Where it runs">A web browser, at app.powerbi.com</td></tr><tr><td data-l="
+
+Product">Power BI mobile apps</td><td data-l="What it is for">Reading reports on the move</td><td data-l="Where it runs">iPhone, iPad and Android</td></tr></tbody></table></div>
+<p>Three words will come up all the time:</p>
+<ul>
+<li><strong>Semantic model:</strong> the cleaned tables, their links and the calculations. Older articles call it a dataset.</li>
+<li><strong>Report:</strong> pages of charts that read from one semantic model.</li>
+<li><strong>Dashboard:</strong> a single page in the service, made of tiles picked from reports. It isn’t another word for a report.</li>
+</ul>
+<h3 id="lesson-1-2">Lesson 1.2: Install and look around</h3>
+<ol type="1">
+<li>Open the Microsoft Store in Windows, search for <strong>Power BI Desktop</strong> and install it. This version updates itself.</li>
+<li>Open it and start a blank report.</li>
+<li>Find the icons down the left side. <strong>Report</strong> view is the page you draw on. <strong>Table</strong> view shows rows. <strong>Model</strong> view shows how tables connect. <strong>DAX query view</strong> and <strong>TMDL view</strong> are for later.</li>
+<li>Find the panes on the right. <strong>Data</strong> lists your tables and columns. <strong>Visualizations</strong> picks and formats charts. <strong>Filters</strong> narrows what a chart, page or report shows.</li>
+</ol>
+<h3 id="lesson-1-3">Lesson 1.3: Your first report</h3>
+<p>You’ll type in a tiny table, so you can see the whole journey before the real data arrives.</p>
+<ol type="1">
+<li>On the <strong>Home</strong> ribbon, choose <strong>Enter data</strong>.</li>
+<li>Copy the table below, headings included, click the first cell and paste. If the headings land in the first row, choose the option to use the first row as headers.</li>
+<li>Name the table <code>FirstSales</code> and choose <strong>Load</strong>.</li>
+</ol>
+<div class="tw"><table><thead><tr><th class=num scope="col">
+
+MonthNumber</th><th scope="col">Month</th><th scope="col">Category</th><th class=num scope="col">Sales</th></tr></thead><tbody><tr><td class=num data-l="
+
+MonthNumber">1</td><td data-l="Month">Jan</td><td data-l="Category">Kitchen</td><td class=num data-l="Sales">4200</td></tr><tr><td class=num data-l="
+
+MonthNumber">1</td><td data-l="Month">Jan</td><td data-l="Category">Bedroom</td><td class=num data-l="Sales">6100</td></tr><tr><td class=num data-l="
+
+MonthNumber">1</td><td data-l="Month">Jan</td><td data-l="Category">Garden</td><td class=num data-l="Sales">1500</td></tr><tr><td class=num data-l="
+
+MonthNumber">2</td><td data-l="Month">Feb</td><td data-l="Category">Kitchen</td><td class=num data-l="Sales">3900</td></tr><tr><td class=num data-l="
+
+MonthNumber">2</td><td data-l="Month">Feb</td><td data-l="Category">Bedroom</td><td class=num data-l="Sales">5800</td></tr><tr><td class=num data-l="
+
+MonthNumber">2</td><td data-l="Month">Feb</td><td data-l="Category">Garden</td><td class=num data-l="Sales">1900</td></tr><tr><td class=num data-l="
+
+MonthNumber">3</td><td data-l="Month">Mar</td><td data-l="Category">Kitchen</td><td class=num data-l="Sales">4500</td></tr><tr><td class=num data-l="
+
+MonthNumber">3</td><td data-l="Month">Mar</td><td data-l="Category">Bedroom</td><td class=num data-l="Sales">5200</td></tr><tr><td class=num data-l="
+
+MonthNumber">3</td><td data-l="Month">Mar</td><td data-l="Category">Garden</td><td class=num data-l="Sales">3600</td></tr></tbody></table></div>
+<p>Now draw with it:</p>
+<ol type="1">
+<li>In <strong>Visualizations</strong>, choose the clustered column chart. An empty frame appears on the page.</li>
+<li>From <strong>Data</strong>, drag <code>Category</code> to the <strong>X-axis</strong> and <code>Sales</code> to the <strong>Y-axis</strong>. Power BI adds up the rows for each category.</li>
+<li>Click an empty part of the page, choose the <strong>Card</strong> visual and drag <code>Sales</code> onto it. It shows 37K, which is 36,700 rounded.</li>
+<li>Click an empty part again, choose the line chart, and put <code>Month</code> on the X-axis and <code>Sales</code> on the Y-axis.</li>
+<li>Click the Bedroom column. The card and the line change to match, because visuals on a page filter each other. Click it again to clear.</li>
+<li>Save the file as <code>First report.pbix</code>.</li>
+</ol>
+<section class="ex"><h3 id="exercise-1">Exercise 1</h3>
+<ol type="1">
+<li>Which category sold the most, and how much?</li>
+<li>The line chart may show the months in the wrong order. Put them in calendar order.</li>
+<li>What were Garden’s sales in March? Find the answer by clicking, not by reading the table.</li>
+</ol>
+<details><summary>Answer to exercise 1</summary><div><p>Bedroom sold the most, with 17,100. Kitchen has 12,600 and Garden 7,000, which add up to 36,700.</p>
+<p>Months are text, so Power BI can sort them by letter or by size. Select the <code>Month</code> column in the Data pane, open <strong>Column tools</strong>, choose <strong>Sort by column</strong> and pick <code>MonthNumber</code>. Then, on the chart, open <strong>More options (...)</strong> and sort the axis by <code>Month</code>, ascending.</p>
+<p>Garden sold 3,600 in March. Click the Garden column and hover over March on the line, or add a table visual with Month, Category and Sales.</p>
+</div></details></section>
+<p class="end"><strong>You can now</strong> name the parts of Power BI, load a small table and build a page where the visuals talk to each other.</p>
+<div class="finish"><button id="done" type="button" data-n="1" aria-pressed="false">Mark module as done</button><a class="btn" href="practice-data.html">Setup and practice data</a><a class="btn main" href="module-02.html">Next: Get and clean data</a></div></main></div>
+<footer><p>A free course. All shops, people and figures in it are made up.</p><p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft. Checked against Microsoft’s documentation on 30 December 2026.</p></footer>
+<script src="assets/videos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

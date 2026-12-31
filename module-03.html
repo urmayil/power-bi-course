@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. Build the data model | Power BI course</title>
+<meta name="description" content="Join your tables into a star, with a date table.">
+<meta property="og:title" content="3. Build the data model | Power BI course">
+<meta property="og:description" content="Join your tables into a star, with a date table.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-side">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><a class="brand" href="index.html">Power BI, zero to advanced</a><a class="long" href="practice-data.html">Practice data</a><a class="long" href="reference.html">Reference</a><button id="menu" type="button" aria-expanded="false" aria-controls="side">Modules</button></header>
+<div class="page"><nav class="side" id="side" aria-label="Course"><ul><li><a href="practice-data.html">Setup and practice data</a></li></ul><p>Beginner</p><ul><li><a href="module-01.html">1. Meet Power BI</a></li><li><a href="module-02.html">2. Get and clean data</a></li><li><a href="module-03.html" aria-current=page>3. Build the data model</a><ul class="sub"><li><a href="#lesson-3-1">3.1: Two kinds of table</a></li><li><a href="#lesson-3-2">3.2: Make a date table</a></li><li><a href="#lesson-3-3">3.3: Connect the tables</a></li><li><a href="#exercise-3">Exercise 3</a></li></ul></li><li><a href="module-04.html">4. Your first measures</a></li><li><a href="module-05.html">5. Design a report people can read</a></li></ul><p>Intermediate</p><ul><li><a href="module-06.html">6. Filter context and CALCULATE</a></li><li><a href="module-07.html">7. Compare periods</a></li><li><a href="module-08.html">8. Iterate, rank and look back at the visual</a></li><li><a href="module-09.html">9. Power Query beyond the basics</a></li><li><a href="module-10.html">10. Interactive reports</a></li></ul><p>The Power BI service</p><ul><li><a href="module-11.html">11. Publish, workspaces and licences</a></li><li><a href="module-12.html">12. Share it with people</a></li><li><a href="module-13.html">13. Refresh and gateways</a></li><li><a href="module-14.html">14. Security</a></li><li><a href="module-15.html">15. Run it well</a></li></ul><p>Advanced</p><ul><li><a href="module-16.html">16. Advanced DAX</a></li><li><a href="module-17.html">17. Make it fast</a></li><li><a href="module-18.html">18. Microsoft Fabric and big data</a></li><li><a href="module-19.html">19. Work like a developer</a></li><li><a href="module-20.html">20. Final project</a></li></ul><p>More</p><ul><li><a href="reference.html">Quick lists, words, sources</a></li></ul></nav><main class="doc" id="main"><p>Beginner, module 3 of 20</p><h1>Build the data model</h1><p class="need"><strong>You need:</strong> Power BI Desktop and your file from Module 2.</p>
+<h3 id="lesson-3-1">Lesson 3.1: Two kinds of table</h3>
+<p>A good model has two kinds of table, and it pays to keep them apart.</p>
+<ul>
+<li>A <strong>fact table</strong> records events, one row for each. <code>Sales</code> is one. It is long, and it holds keys and numbers.</li>
+<li>A <strong>dimension table</strong> describes things: products, stores, dates. It is short, and it holds the words you filter and group by.</li>
+</ul>
+<p>Put the fact table in the middle with the dimensions around it and you have a <strong>star schema</strong>. Power BI is built to work fastest and most predictably with this shape.</p>
+<figure><div class="star" role="img" aria-label="Date, Products and Stores each filter the Sales table in the middle">
+<div class="date"><b>Date</b>One row per day<br>Month, Quarter, Year<i>↓</i></div>
+<div class="prod"><b>Products</b>One row per product<br>Category, Cost, Price<i><span>→</span></i></div>
+<div class="fact"><b>Sales</b>One row per sales line<br>Keys and quantities</div>
+<div class="stor"><b>Stores</b>One row per store<br>Region, Channel<i><span>←</span></i></div>
+</div><figcaption>Filters travel along the arrows, from the tables that describe things into Sales.</figcaption></figure>
+<p>Resist the urge to make one giant table with everything in it. It looks simpler, but it is slower, bigger and harder to calculate with.</p>
+<h3 id="lesson-3-2">Lesson 3.2: Make a date table</h3>
+<p>Sales has dates, but it can’t tell you about a day with no sales, or which months make up a quarter. A date table can.</p>
+<ol type="1">
+<li>Turn off the automatic date tables first: <strong>File &gt; Options and settings &gt; Options</strong>, then under <strong>Current file</strong> choose <strong>Data Load</strong> and clear <strong>Auto date/time</strong>.</li>
+<li>In <strong>Table view</strong>, choose <strong>New table</strong> and enter this formula.</li>
+</ol>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Date =
+<span class="f">ADDCOLUMNS</span> (
+    <span class="f">CALENDAR</span> ( <span class="f">DATE</span> ( 2024, 1, 1 ), <span class="f">DATE</span> ( 2025, 12, 31 ) ),
+    <span class="s">"Year"</span>, <span class="f">YEAR</span> ( [Date] ),
+    <span class="s">"Quarter"</span>, <span class="s">"Q"</span> &amp; <span class="f">QUARTER</span> ( [Date] ),
+    <span class="s">"Month Number"</span>, <span class="f">MONTH</span> ( [Date] ),
+    <span class="s">"Month"</span>, <span class="f">FORMAT</span> ( [Date], <span class="s">"MMM"</span> ),
+    <span class="s">"Year Month"</span>, <span class="f">FORMAT</span> ( [Date], <span class="s">"YYYY-MM"</span> ),
+    <span class="s">"Weekday Number"</span>, <span class="f">WEEKDAY</span> ( [Date], 2 ),
+    <span class="s">"Weekday"</span>, <span class="f">FORMAT</span> ( [Date], <span class="s">"DDD"</span> )
+)</code></pre></div>
+<ol start="3" type="1">
+<li>Select the <code>Month</code> column and choose <strong>Column tools &gt; Sort by column &gt; Month Number</strong>. Do the same for <code>Weekday</code> with <code>Weekday Number</code>.</li>
+<li>With the table selected, choose <strong>Table tools &gt; Mark as date table</strong> and pick the <code>Date</code> column. The column must have no gaps, no repeats and no blanks.</li>
+<li>Select <code>Year</code>, and in <strong>Column tools</strong> set <strong>Summarization</strong> to <strong>Don’t summarize</strong>, so that Power BI never adds years together.</li>
+</ol>
+<h3 id="lesson-3-3">Lesson 3.3: Connect the tables</h3>
+<p>Open <strong>Model view</strong>. Power BI may have joined some tables already by matching column names. Check that you have exactly these three links, and drag one column onto the other to make any that are missing. Delete any others, such as a link from Returns to Products by name. You’ll link Returns properly in Module 9.</p>
+<div class="tw"><table><thead><tr><th scope="col">
+
+From, the one side</th><th scope="col">To, the many side</th><th scope="col">Active</th></tr></thead><tbody><tr><td data-l="
+
+From, the one side"><code>Date[Date]</code></td><td data-l="To, the many side"><code>Sales[OrderDate]</code></td><td data-l="Active">Yes</td></tr><tr><td data-l="
+
+From, the one side"><code>Products[ProductKey]</code></td><td data-l="To, the many side"><code>Sales[ProductKey]</code></td><td data-l="Active">Yes</td></tr><tr><td data-l="
+
+From, the one side"><code>Stores[StoreKey]</code></td><td data-l="To, the many side"><code>Sales[StoreKey]</code></td><td data-l="Active">Yes</td></tr></tbody></table></div>
+<p>Double-click a line to see its settings. <strong>Cardinality</strong> should be one to many. <strong>Cross-filter direction</strong> should be <strong>Single</strong>, which means that Products filters Sales and not the other way round. Leave <strong>Both</strong> alone until you know why you need it, because it can make totals ambiguous and slow.</p>
+<p>To finish, hide <code>ProductKey</code> and <code>StoreKey</code> in <code>Sales</code>: right-click each one and choose <strong>Hide in report view</strong>. Anyone building a report should group by the dimension tables, never by keys.</p>
+<section class="ex"><h3 id="exercise-3">Exercise 3</h3>
+<p class="need"><strong>You need:</strong> Power BI Desktop.</p>
+<ol type="1">
+<li>Make a table visual with <code>Stores[Region]</code> and <code>Sales[Quantity]</code>. What is the total quantity?</li>
+<li>Delete the link between <code>Stores</code> and <code>Sales</code>, and look at the table again. What happened, and why? Then put the link back.</li>
+<li>Is <code>Returns</code> a fact table or a dimension table? What stops you from linking it to <code>Products</code> by <code>ProductKey</code>?</li>
+</ol>
+<details><summary>Answer to exercise 3</summary><div><p>The total quantity is 17,192.</p>
+<p>Without the link, every region shows the same number, 17,192. The filter on Region has no path into Sales, so each row counts everything. When you see one number repeated all the way down, look for a missing relationship.</p>
+<p><code>Returns</code> is a fact table, because each row is an event. It has product names and no <code>ProductKey</code>. You’ll add the keys with a merge in Module 9.</p>
+</div></details></section>
+<p class="end"><strong>You can now</strong> tell facts from dimensions, build a date table and join it all into a star.</p>
+<div class="finish"><button id="done" type="button" data-n="3" aria-pressed="false">Mark module as done</button><a class="btn" href="module-02.html">Back to module 2</a><a class="btn main" href="module-04.html">Next: Your first measures</a></div></main></div>
+<footer><p>A free course. All shops, people and figures in it are made up.</p><p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft. Checked against Microsoft’s documentation on 30 December 2026.</p></footer>
+<script src="assets/videos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

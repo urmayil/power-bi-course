@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference | Power BI course</title>
+<meta name="description" content="DAX and Power Query quick lists, words to know, and sources.">
+<meta property="og:title" content="Reference | Power BI course">
+<meta property="og:description" content="DAX and Power Query quick lists, words to know, and sources.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-side">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><a class="brand" href="index.html">Power BI, zero to advanced</a><a class="long" href="practice-data.html">Practice data</a><a class="long" href="reference.html">Reference</a><button id="menu" type="button" aria-expanded="false" aria-controls="side">Modules</button></header>
+<div class="page"><nav class="side" id="side" aria-label="Course"><ul><li><a href="practice-data.html">Setup and practice data</a></li></ul><p>Beginner</p><ul><li><a href="module-01.html">1. Meet Power BI</a></li><li><a href="module-02.html">2. Get and clean data</a></li><li><a href="module-03.html">3. Build the data model</a></li><li><a href="module-04.html">4. Your first measures</a></li><li><a href="module-05.html">5. Design a report people can read</a></li></ul><p>Intermediate</p><ul><li><a href="module-06.html">6. Filter context and CALCULATE</a></li><li><a href="module-07.html">7. Compare periods</a></li><li><a href="module-08.html">8. Iterate, rank and look back at the visual</a></li><li><a href="module-09.html">9. Power Query beyond the basics</a></li><li><a href="module-10.html">10. Interactive reports</a></li></ul><p>The Power BI service</p><ul><li><a href="module-11.html">11. Publish, workspaces and licences</a></li><li><a href="module-12.html">12. Share it with people</a></li><li><a href="module-13.html">13. Refresh and gateways</a></li><li><a href="module-14.html">14. Security</a></li><li><a href="module-15.html">15. Run it well</a></li></ul><p>Advanced</p><ul><li><a href="module-16.html">16. Advanced DAX</a></li><li><a href="module-17.html">17. Make it fast</a></li><li><a href="module-18.html">18. Microsoft Fabric and big data</a></li><li><a href="module-19.html">19. Work like a developer</a></li><li><a href="module-20.html">20. Final project</a></li></ul><p>More</p><ul><li><a href="reference.html" aria-current=page>Quick lists, words, sources</a></li></ul></nav><main class="doc" id="main"><h1>Reference</h1><h2 id="quick-lists">Quick lists</h2>
+<h3>DAX</h3>
+<div class="tw"><table><thead><tr><th scope="col">
+
+I want to</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-l="
+
+I want to">Add up a column</td><td data-l="Use"><code>SUM ( Sales[Quantity] )</code></td></tr><tr><td data-l="
+
+I want to">Add up a calculation for each row</td><td data-l="Use"><code>SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )</code></td></tr><tr><td data-l="
+
+I want to">Count rows, or different values</td><td data-l="Use"><code>COUNTROWS ( Sales )</code>, <code>DISTINCTCOUNT ( Sales[CustomerKey] )</code></td></tr><tr><td data-l="
+
+I want to">Divide safely</td><td data-l="Use"><code>DIVIDE ( [Profit], [Total Sales] )</code></td></tr><tr><td data-l="
+
+I want to">Change the filters</td><td data-l="Use"><code>CALCULATE ( [Total Sales], Stores[Channel] = "Online" )</code></td></tr><tr><td data-l="
+
+I want to">Add to a filter instead of replacing it</td><td data-l="Use"><code>KEEPFILTERS ( ... )</code></td></tr><tr><td data-l="
+
+I want to">Clear filters</td><td data-l="Use"><code>REMOVEFILTERS ( Stores )</code></td></tr><tr><td data-l="
+
+I want to">Keep only the reader’s choices</td><td data-l="Use"><code>ALLSELECTED ( Stores )</code></td></tr><tr><td data-l="
+
+I want to">Compare with last year</td><td data-l="Use"><code>SAMEPERIODLASTYEAR ( 'Date'[Date] )</code></td></tr><tr><td data-l="
+
+I want to">Move by days, months or years</td><td data-l="Use"><code>DATEADD ( 'Date'[Date], -1, MONTH )</code></td></tr><tr><td data-l="
+
+I want to">Year to date</td><td data-l="Use"><code>TOTALYTD ( [Total Sales], 'Date'[Date] )</code></td></tr><tr><td data-l="
+
+I want to">Rank</td><td data-l="Use"><code>RANKX ( ALL ( Products ), [Total Sales] )</code></td></tr><tr><td data-l="
+
+I want to">Keep the best few</td><td data-l="Use"><code>TOPN ( 3, ALL ( Products ), [Total Sales] )</code></td></tr><tr><td data-l="
+
+I want to">Use an inactive relationship</td><td data-l="Use"><code>USERELATIONSHIP ( 'Date'[Date], Sales[DeliveryDate] )</code></td></tr><tr><td data-l="
+
+I want to">Fetch from the one side</td><td data-l="Use"><code>RELATED ( Products[Cost] )</code></td></tr><tr><td data-l="
+
+I want to">Read the reader’s single choice</td><td data-l="Use"><code>SELECTEDVALUE ( Stores[Store] )</code></td></tr><tr><td data-l="
+
+I want to">Choose between cases</td><td data-l="Use"><code>SWITCH ( TRUE (), test, result, otherwise )</code></td></tr><tr><td data-l="
+
+I want to">Know who is looking</td><td data-l="Use"><code>USERPRINCIPALNAME ()</code></td></tr></tbody></table></div>
+<h3>Power Query</h3>
+<div class="tw"><table><thead><tr><th scope="col">
+
+I want to</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-l="
+
+I want to">Keep some rows</td><td data-l="Use"><code>Table.SelectRows(Source, each [Quantity] &gt; 0)</code></td></tr><tr><td data-l="
+
+I want to">Keep some columns</td><td data-l="Use"><code>Table.SelectColumns(Source, {"Store", "Quantity"})</code></td></tr><tr><td data-l="
+
+I want to">Add a column</td><td data-l="Use"><code>Table.AddColumn(Source, "Margin", each [Price] - [Cost])</code></td></tr><tr><td data-l="
+
+I want to">Set types with a country</td><td data-l="Use"><code>Table.TransformColumnTypes(Source, {{"Date", type date}}, "en-GB")</code></td></tr><tr><td data-l="
+
+I want to">Look up from another table</td><td data-l="Use"><code>Table.NestedJoin</code>, then <code>Table.ExpandTableColumn</code></td></tr><tr><td data-l="
+
+I want to">Turn columns into rows</td><td data-l="Use"><code>Table.UnpivotOtherColumns(Source, {"Store"}, "Month", "Value")</code></td></tr><tr><td data-l="
+
+I want to">Group</td><td data-l="Use"><code>Table.Group(Source, {"Store"}, {{"Total", each List.Sum([Quantity]), type number}})</code></td></tr><tr><td data-l="
+
+I want to">Drop repeats</td><td data-l="Use"><code>Table.Distinct(Source, {"ReturnID"})</code></td></tr><tr><td data-l="
+
+I want to">Survive a bad value</td><td data-l="Use"><code>try Number.From([Qty]) otherwise null</code></td></tr></tbody></table></div>
+<h2 id="words-to-know">Words to know</h2>
+<div class="tw"><table><thead><tr><th scope="col">
+
+Word</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="
+
+Word">Capacity</td><td data-l="Meaning">The computing power that a workspace runs on</td></tr><tr><td data-l="
+
+Word">Cardinality</td><td data-l="Meaning">How many different values a column has, or how two tables match</td></tr><tr><td data-l="
+
+Word">Context transition</td><td data-l="Meaning">A row turning into a filter when a measure runs on it</td></tr><tr><td data-l="
+
+Word">Dimension table</td><td data-l="Meaning">A table that describes things, such as products</td></tr><tr><td data-l="
+
+Word">Fact table</td><td data-l="Meaning">A table that records events, such as sales</td></tr><tr><td data-l="
+
+Word">Filter context</td><td data-l="Meaning">All the filters that apply where a measure is worked out</td></tr><tr><td data-l="
+
+Word">Gateway</td><td data-l="Meaning">A program that lets the service reach data inside your network</td></tr><tr><td data-l="
+
+Word">Measure</td><td data-l="Meaning">A named calculation that reacts to filters</td></tr><tr><td data-l="
+
+Word">Query folding</td><td data-l="Meaning">Power Query handing its steps to the source to carry out</td></tr><tr><td data-l="
+
+Word">Row-level security</td><td data-l="Meaning">Rules that decide which rows a person can see</td></tr><tr><td data-l="
+
+Word">Semantic model</td><td data-l="Meaning">Tables, relationships and measures, ready for reports</td></tr><tr><td data-l="
+
+Word">Star schema</td><td data-l="Meaning">Fact tables in the middle with dimensions around them</td></tr><tr><td data-l="
+
+Word">Storage mode</td><td data-l="Meaning">Whether data is copied, or read from the source each time</td></tr><tr><td data-l="
+
+Word">Tenant</td><td data-l="Meaning">An organisation’s own area in Microsoft’s cloud</td></tr><tr><td data-l="
+
+Word">Workspace</td><td data-l="Meaning">A shared place in the service for a team’s content</td></tr></tbody></table></div>
+<h2 id="what-was-tested">What was tested</h2>
+<p>This course was written and checked on 30 December 2026.</p>
+<ul>
+<li><strong>Check figures:</strong> worked out by a separate program that builds the same practice data. They didn’t come from Power BI itself.</li>
+<li><strong>Power Query scripts:</strong> checked for correct grammar with Microsoft’s own parser. They were not run in Power BI.</li>
+<li><strong>DAX formulas:</strong> checked by reading them against Microsoft’s function pages. They were not run in Power BI.</li>
+<li><strong>PowerShell and TMDL examples:</strong> based on Microsoft’s examples, and not run.</li>
+<li><strong>Menu names, limits and licences:</strong> taken from Microsoft’s documentation on the date above. The screens themselves were not opened.</li>
+</ul>
+<p>If something doesn’t match what you see, trust your screen and look up the page in the list below.</p>
+<p>Microsoft’s own pages disagreed on these points, so check them if they matter to you:</p>
+<ul>
+<li>Whether alerts on report visuals work on every Fabric capacity or only from F64.</li>
+<li>Which licence you need to use Publish to web.</li>
+<li>Whether the Q&amp;A visual ends in December 2026 or February 2027. Its own page says February.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>All pages are on Microsoft Learn and were read on 30 December 2026.</p>
+<ul>
+<li><strong>Start:</strong> <a href="https://learn.microsoft.com/power-bi/fundamentals/desktop-get-the-desktop">Get Power BI Desktop</a>, <a href="https://learn.microsoft.com/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi">Sign up as an individual</a>, <a href="https://learn.microsoft.com/fabric/fundamentals/free-trial-account-personal-email">Trial with a personal email</a>, <a href="https://learn.microsoft.com/power-bi/fundamentals/whats-new">What’s new</a></li>
+<li><strong>Modules 2 and 9:</strong> <a href="https://learn.microsoft.com/power-query/connectors/text-csv">Text and CSV files</a>, <a href="https://learn.microsoft.com/power-query/combine-files-overview">Combine files</a>, <a href="https://learn.microsoft.com/power-query/error-handling">Error handling</a>, <a href="https://learn.microsoft.com/power-query/power-query-folding">Query folding</a></li>
+<li><strong>Module 3:</strong> <a href="https://learn.microsoft.com/power-bi/guidance/star-schema">Star schema</a>, <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-date-tables">Date tables</a>, <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-relationships-understand">Relationships</a></li>
+<li><strong>Modules 4, 6 and 8:</strong> <a href="https://learn.microsoft.com/dax/calculate-function-dax">CALCULATE</a>, <a href="https://learn.microsoft.com/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument">Avoid FILTER as a filter argument</a>, <a href="https://learn.microsoft.com/dax/rankx-function-dax">RANKX</a>, <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-visual-calculations-overview">Visual calculations</a></li>
+<li><strong>Module 5:</strong> <a href="https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a">Visual types</a>, <a href="https://learn.microsoft.com/power-bi/create-reports/desktop-accessibility-creating-reports">Accessible reports</a></li>
+<li><strong>Module 7:</strong> <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-time-intelligence">Time-based calculations</a></li>
+<li><strong>Module 10:</strong> <a href="https://learn.microsoft.com/power-bi/create-reports/desktop-drillthrough">Drillthrough</a>, <a href="https://learn.microsoft.com/power-bi/create-reports/desktop-bookmarks">Bookmarks</a>, <a href="https://learn.microsoft.com/power-bi/create-reports/power-bi-field-parameters">Field parameters</a></li>
+<li><strong>Module 11:</strong> <a href="https://learn.microsoft.com/power-bi/create-reports/desktop-upload-desktop-files">Publish from Desktop</a>, <a href="https://learn.microsoft.com/power-bi/collaborate-share/service-roles-new-workspaces">Workspace roles</a>, <a href="https://learn.microsoft.com/fabric/enterprise/licenses">Licences and capacity</a>, <a href="https://learn.microsoft.com/power-bi/transform-model/service-edit-data-models">Edit models in the service</a></li>
+<li><strong>Module 12:</strong> <a href="https://learn.microsoft.com/power-bi/collaborate-share/service-create-distribute-apps">Apps</a>, <a href="https://learn.microsoft.com/power-bi/explore-reports/org-app-items">Org apps</a>, <a href="https://learn.microsoft.com/power-bi/collaborate-share/service-share-dashboards">Share reports</a>, <a href="https://learn.microsoft.com/power-bi/collaborate-share/end-user-subscribe">Subscriptions</a>, <a href="https://learn.microsoft.com/power-bi/collaborate-share/service-publish-to-web">Publish to web</a></li>
+<li><strong>Module 13:</strong> <a href="https://learn.microsoft.com/power-bi/connect-data/refresh-scheduled-refresh">Scheduled refresh</a>, <a href="https://learn.microsoft.com/power-bi/connect-data/refresh-data">Refresh in Power BI</a>, <a href="https://learn.microsoft.com/power-bi/connect-data/service-gateway-onprem">Gateways</a>, <a href="https://learn.microsoft.com/power-bi/connect-data/incremental-refresh-configure">Incremental refresh</a></li>
+<li><strong>Module 14:</strong> <a href="https://learn.microsoft.com/fabric/security/service-admin-row-level-security">Row-level security</a>, <a href="https://learn.microsoft.com/fabric/security/service-admin-object-level-security">Object-level security</a>, <a href="https://learn.microsoft.com/fabric/governance/endorsement-overview">Endorsement</a></li>
+<li><strong>Module 15:</strong> <a href="https://learn.microsoft.com/fabric/cicd/deployment-pipelines/get-started-with-deployment-pipelines">Deployment pipelines</a>, <a href="https://learn.microsoft.com/power-bi/collaborate-share/service-modern-usage-metrics">Usage metrics</a>, <a href="https://learn.microsoft.com/fabric/admin/admin-overview">Administration</a>, <a href="https://learn.microsoft.com/power-bi/guidance/admin-activity-log">Activity log</a>, <a href="https://learn.microsoft.com/power-bi/create-reports/copilot-introduction">Copilot</a></li>
+<li><strong>Module 16:</strong> <a href="https://learn.microsoft.com/power-bi/transform-model/calculation-groups">Calculation groups</a>, <a href="https://learn.microsoft.com/dax/best-practices/dax-user-defined-functions">Your own functions</a>, <a href="https://learn.microsoft.com/dax/offset-function-dax">OFFSET</a></li>
+<li><strong>Module 17:</strong> <a href="https://learn.microsoft.com/power-bi/create-reports/performance-analyzer">Performance Analyzer</a>, <a href="https://learn.microsoft.com/power-bi/guidance/import-modeling-data-reduction">Reduce model size</a>, <a href="https://learn.microsoft.com/dax/columnstatistics-function-dax">Column statistics</a></li>
+<li><strong>Module 18:</strong> <a href="https://learn.microsoft.com/fabric/fundamentals/direct-lake-overview">Direct Lake</a>, <a href="https://learn.microsoft.com/fabric/data-engineering/lakehouse-overview">Lakehouse</a>, <a href="https://learn.microsoft.com/fabric/onelake/onelake-medallion-lakehouse-architecture">Medallion layers</a>, <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-composite-models">Composite models</a></li>
+<li><strong>Module 19:</strong> <a href="https://learn.microsoft.com/power-bi/developer/projects/projects-overview">Power BI projects</a>, <a href="https://learn.microsoft.com/power-bi/transform-model/desktop-tmdl-view">TMDL view</a>, <a href="https://learn.microsoft.com/fabric/cicd/git-integration/intro-to-git-integration">Git integration</a>, <a href="https://learn.microsoft.com/power-bi/developer/mcp/mcp-servers-overview">Authoring server for AI</a></li>
+<li><strong>Module 20:</strong> <a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/pl-300">Exam PL-300 study guide</a></li>
+</ul>
+<p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft.</p>
+</main></div>
+<footer><p>A free course. All shops, people and figures in it are made up.</p><p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft. Checked against Microsoft’s documentation on 30 December 2026.</p></footer>
+<script src="assets/videos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

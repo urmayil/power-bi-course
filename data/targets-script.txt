@@ -1,0 +1,22 @@
+let
+    BaseTargets = {5200, 4000, 5200, 5100, 2800, 3800},
+    MakeRow = (n as number) as record =>
+        let
+            StoreKey = Number.Mod(n, 6) + 1,
+            MonthStart = Date.AddMonths(#date(2024, 1, 1), Number.IntegerDivide(n, 6)),
+            Growth = if Date.Year(MonthStart) = 2025 then 110 else 100,
+            Season = if Date.Month(MonthStart) >= 11 then 140 else 100
+        in
+            [
+                MonthStart = MonthStart,
+                StoreKey = StoreKey,
+                TargetAmount = BaseTargets{StoreKey - 1} * Growth * Season / 10000
+            ],
+    Rows = List.Transform(List.Numbers(0, 144), MakeRow),
+    Source = Table.FromRecords(Rows),
+    Typed = Table.TransformColumnTypes(
+        Source,
+        {{"MonthStart", type date}, {"StoreKey", Int64.Type}, {"TargetAmount", type number}}
+    )
+in
+    Typed

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16. Advanced DAX | Power BI course</title>
+<meta name="description" content="Calculation groups, your own functions, windows and stock.">
+<meta property="og:title" content="16. Advanced DAX | Power BI course">
+<meta property="og:description" content="Calculation groups, your own functions, windows and stock.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="has-side">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><a class="brand" href="index.html">Power BI, zero to advanced</a><a class="long" href="practice-data.html">Practice data</a><a class="long" href="reference.html">Reference</a><button id="menu" type="button" aria-expanded="false" aria-controls="side">Modules</button></header>
+<div class="page"><nav class="side" id="side" aria-label="Course"><ul><li><a href="practice-data.html">Setup and practice data</a></li></ul><p>Beginner</p><ul><li><a href="module-01.html">1. Meet Power BI</a></li><li><a href="module-02.html">2. Get and clean data</a></li><li><a href="module-03.html">3. Build the data model</a></li><li><a href="module-04.html">4. Your first measures</a></li><li><a href="module-05.html">5. Design a report people can read</a></li></ul><p>Intermediate</p><ul><li><a href="module-06.html">6. Filter context and CALCULATE</a></li><li><a href="module-07.html">7. Compare periods</a></li><li><a href="module-08.html">8. Iterate, rank and look back at the visual</a></li><li><a href="module-09.html">9. Power Query beyond the basics</a></li><li><a href="module-10.html">10. Interactive reports</a></li></ul><p>The Power BI service</p><ul><li><a href="module-11.html">11. Publish, workspaces and licences</a></li><li><a href="module-12.html">12. Share it with people</a></li><li><a href="module-13.html">13. Refresh and gateways</a></li><li><a href="module-14.html">14. Security</a></li><li><a href="module-15.html">15. Run it well</a></li></ul><p>Advanced</p><ul><li><a href="module-16.html" aria-current=page>16. Advanced DAX</a><ul class="sub"><li><a href="#lesson-16-1">16.1: Write it once with calculation groups</a></li><li><a href="#lesson-16-2">16.2: Your own functions</a></li><li><a href="#lesson-16-3">16.3: Look at the row above</a></li><li><a href="#lesson-16-4">16.4: Numbers that you can’t add up over time</a></li><li><a href="#lesson-16-5">16.5: Groups that move</a></li><li><a href="#exercise-16">Exercise 16</a></li></ul></li><li><a href="module-17.html">17. Make it fast</a></li><li><a href="module-18.html">18. Microsoft Fabric and big data</a></li><li><a href="module-19.html">19. Work like a developer</a></li><li><a href="module-20.html">20. Final project</a></li></ul><p>More</p><ul><li><a href="reference.html">Quick lists, words, sources</a></li></ul></nav><main class="doc" id="main"><p>Advanced, module 16 of 20</p><h1>Advanced DAX</h1><p class="need"><strong>You need:</strong> Power BI Desktop and your main project file.</p>
+<h3 id="lesson-16-1">Lesson 16.1: Write it once with calculation groups</h3>
+<p>You have <code>Total Sales</code>, <code>Profit</code> and <code>Units Sold</code>. You want last year, growth and year to date for each, which makes nine more measures. A <strong>calculation group</strong> needs three.</p>
+<ol type="1">
+<li>In <strong>Model view</strong>, choose <strong>Calculation group</strong> on the ribbon. Accept the prompt that turns off automatic sums. From now on, every number on a new chart has to come from a measure, which is good practice anyway.</li>
+<li>Name the group <code>Time view</code>, and name its column <code>View</code>.</li>
+<li>Add these calculation items:</li>
+</ol>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Current = <span class="f">SELECTEDMEASURE</span> ()
+
+Last year =
+<span class="f">CALCULATE</span> (
+    <span class="f">SELECTEDMEASURE</span> (),
+    <span class="f">SAMEPERIODLASTYEAR</span> ( 'Date'[Date] )
+)
+
+Growth % =
+<span class="f">VAR</span> CurrentValue = <span class="f">SELECTEDMEASURE</span> ()
+<span class="f">VAR</span> EarlierValue =
+    <span class="f">CALCULATE</span> (
+        <span class="f">SELECTEDMEASURE</span> (),
+        <span class="f">SAMEPERIODLASTYEAR</span> ( 'Date'[Date] )
+    )
+<span class="f">RETURN</span>
+    <span class="f">IF</span> (
+        <span class="f">HASONEVALUE</span> ( 'Date'[Year] ),
+        <span class="f">DIVIDE</span> ( CurrentValue - EarlierValue, EarlierValue )
+    )</code></pre></div>
+<ol start="4" type="1">
+<li>Select <code>Growth %</code>, turn on its dynamic format string and enter <code>"0.0%"</code>, so that growth shows as a percentage whatever the measure is.</li>
+<li>In a matrix, put <code>View</code> on columns and any measure that returns a number in values. All three appear.</li>
+</ol>
+<p><code>SELECTEDMEASURE</code> stands for whichever measure the visual is using. Apply growth items to measures that you add up, such as sales. Growth of a percentage is easy to misread.</p>
+<h3 id="lesson-16-2">Lesson 16.2: Your own functions</h3>
+<p>Since June 2026 you can write your own DAX functions and use them like the built-in ones. They keep a rule in one place.</p>
+<p>Open <strong>DAX query view</strong> and run this:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code><span class="f">DEFINE</span>
+    <span class="c">/// Change from an earlier value, as a share of it</span>
+    <span class="f">FUNCTION</span> PercentChange =
+        ( currentValue : NUMERIC, earlierValue : NUMERIC ) =&gt;
+            <span class="f">DIVIDE</span> ( currentValue - earlierValue, earlierValue )
+
+<span class="f">EVALUATE</span>
+{ PercentChange ( 110, 100 ) }</code></pre></div>
+<p>The result is 0.1. Choose <strong>Update model with changes</strong> to save the function. Any measure can use it now:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Sales Growth =
+<span class="f">IF</span> (
+    <span class="f">HASONEVALUE</span> ( 'Date'[Year] ),
+    PercentChange ( [Total Sales], [Sales LY] )
+)</code></pre></div>
+<p>If you want the function to work out its input under filters that it sets itself, mark the parameter <code>EXPR</code> instead of leaving the default. The default hands over a finished value, which filters inside the function can’t change.</p>
+<h3 id="lesson-16-3">Lesson 16.3: Look at the row above</h3>
+<p>Window functions fetch other rows by position. This measure compares each month with the one before it in the visual, whatever months the reader has chosen:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Change from Previous Month Shown =
+<span class="f">VAR</span> Before =
+    <span class="f">CALCULATE</span> (
+        [Total Sales],
+        <span class="f">OFFSET</span> (
+            -1,
+            <span class="f">ALLSELECTED</span> ( 'Date'[Year Month] ),
+            <span class="f">ORDERBY</span> ( 'Date'[Year Month] )
+        )
+    )
+<span class="f">RETURN</span>
+    <span class="f">IF</span> ( NOT <span class="f">ISBLANK</span> ( Before ), [Total Sales] - Before )</code></pre></div>
+<p>With <code>Year Month</code> on the rows, December 2025 shows 1,211.20. <code>INDEX</code> fetches a fixed position, such as the first month, and <code>WINDOW</code> fetches a run of rows. Inside a single visual, the visual calculations of Module 8 do the same with less typing.</p>
+<h3 id="lesson-16-4">Lesson 16.4: Numbers that you can’t add up over time</h3>
+<p>Sales add up over days. Stock doesn’t: 500 mugs on Monday and 500 on Tuesday aren’t 1,000 mugs. Make a small table to try it, with <strong>New table</strong>:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Stock =
+<span class="f">DATATABLE</span> (
+    <span class="s">"Date"</span>, DATETIME,
+    <span class="s">"StoreKey"</span>, INTEGER,
+    <span class="s">"Units"</span>, INTEGER,
+    {
+        { <span class="s">"2025-01-31"</span>, 1, 500 },
+        { <span class="s">"2025-02-28"</span>, 1, 450 },
+        { <span class="s">"2025-03-31"</span>, 1, 400 },
+        { <span class="s">"2025-01-31"</span>, 3, 300 },
+        { <span class="s">"2025-02-28"</span>, 3, 350 },
+        { <span class="s">"2025-03-31"</span>, 3, 320 }
+    }
+)</code></pre></div>
+<p>Link it to <code>Date</code> and <code>Stores</code>, then compare the two measures:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Stock Units = <span class="f">SUM</span> ( Stock[Units] )
+
+Closing Stock = <span class="f">LASTNONBLANKVALUE</span> ( 'Date'[Date], [Stock Units] )</code></pre></div>
+<p>For the first quarter of 2025, <code>Stock Units</code> says 2,320, which means nothing. <code>Closing Stock</code> says 720, the count on 31 March. Bank balances, staff numbers and open orders all behave like stock.</p>
+<h3 id="lesson-16-5">Lesson 16.5: Groups that move</h3>
+<p>In Module 8 you counted customers above 1,000. To sort them all into bands, keep the limits in a table that is linked to nothing:</p>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Spend Bands =
+<span class="f">DATATABLE</span> (
+    <span class="s">"Band"</span>, STRING,
+    <span class="s">"From"</span>, DOUBLE,
+    <span class="s">"To"</span>, DOUBLE,
+    {
+        { <span class="s">"1. Under 500"</span>, 0, 500 },
+        { <span class="s">"2. 500 to 999"</span>, 500, 1000 },
+        { <span class="s">"3. 1,000 and over"</span>, 1000, 1000000000 }
+    }
+)</code></pre></div>
+<div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Customers in Band =
+<span class="f">COUNTROWS</span> (
+    <span class="f">FILTER</span> (
+        <span class="f">VALUES</span> ( Sales[CustomerKey] ),
+        <span class="f">VAR</span> Spend = [Total Sales]
+        <span class="f">RETURN</span>
+            NOT <span class="f">ISEMPTY</span> (
+                <span class="f">FILTER</span> (
+                    'Spend Bands',
+                    Spend &gt;= 'Spend Bands'[From] &amp;&amp; Spend &lt; 'Spend Bands'[To]
+                )
+            )
+    )
+)</code></pre></div>
+<p>Put <code>Band</code> on rows. A customer changes band when the reader picks another year, because the measure works it out on the spot. A calculated column couldn’t do that.</p>
+<section class="ex"><h3 id="exercise-16">Exercise 16</h3>
+<p class="need"><strong>You need:</strong> Power BI Desktop.</p>
+<ol type="1">
+<li>Add an item to the calculation group for the year to date.</li>
+<li>How many customers fall in each band over both years? Check that they add up.</li>
+<li>Does the year-to-date item make sense with <code>Closing Stock</code>? And with Stock Units?</li>
+</ol>
+<details><summary>Answer to exercise 16</summary><div><div class="code"><span class="l">DAX</span><pre tabindex="0"><code>Year to date =
+<span class="f">CALCULATE</span> (
+    <span class="f">SELECTEDMEASURE</span> (),
+    <span class="f">DATESYTD</span> ( 'Date'[Date] )
+)</code></pre></div>
+<p>562 customers are under 500, 502 are between 500 and 999, and 135 are at 1,000 or over. That makes 1,199, the same as <code>Customers</code>.</p>
+<p>For <code>Closing Stock</code>, the item widens the dates to January onwards and still takes the last one, so the figure is right. With <code>Stock Units</code> it adds up several counts of the same mugs, which is nonsense. Hide <code>Stock Units</code> from the report, so that nobody picks it.</p>
+</div></details></section>
+<p class="end"><strong>You can now</strong> write DAX that others can reuse, and that stays right when readers change the filters.</p>
+<div class="finish"><button id="done" type="button" data-n="16" aria-pressed="false">Mark module as done</button><a class="btn" href="module-15.html">Back to module 15</a><a class="btn main" href="module-17.html">Next: Make it fast</a></div></main></div>
+<footer><p>A free course. All shops, people and figures in it are made up.</p><p>Microsoft, Power BI, Excel and Microsoft Fabric are trademarks of Microsoft. This course is independent and isn’t made or approved by Microsoft. Checked against Microsoft’s documentation on 30 December 2026.</p></footer>
+<script src="assets/videos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
